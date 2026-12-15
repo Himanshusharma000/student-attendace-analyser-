@@ -1,0 +1,11 @@
+I developed a Student Attendance Analyzer using Python to demonstrate how programming can solve a simple, practical data-management problem. The goal of the project is to turn attendance entries into a clear report and help identify students whose attendance is below a chosen requirement.
+
+I used Python's built-in csv module to read records from a CSV file, so the project does not require external packages. Each row contains a student name and an attendance status. I used a dictionary-based data structure, with collections.defaultdict, to keep a running count of the number of classes and the number of classes attended by each student. This made it possible to process multiple records efficiently and group them by student.
+
+I separated the solution into functions to keep the code organised and easier to maintain. One function loads and validates the data, another calculates the attendance percentage, and another displays the report. The percentage is calculated by dividing the number of classes attended by the total number of recorded classes and multiplying by 100. The program also accepts a minimum attendance threshold from the user, using 75 percent as the default value.
+
+I applied file handling, loops, conditional statements, functions, dictionaries, and formatted output while building the project. I also included basic input validation and exception handling to manage missing files, invalid attendance statuses, and incorrect threshold values. The final report displays each student's attendance percentage and lists students who fall below the selected threshold.
+
+This project helped me apply core Python concepts to a practical task and understand how structured data can be processed into useful information. It can be extended in the future with a graphical interface, database storage, charts, or exportable reports.
+
+The sample dataset lets me check different outcomes, including students who meet the target and students who need improvement.
