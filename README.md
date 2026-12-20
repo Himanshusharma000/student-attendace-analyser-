@@ -1,6 +1,15 @@
 # Student Attendance Analyser
 
-A small Python command-line project that reads student attendance records from a CSV file, calculates each student's attendance percentage, and flags students below a configurable threshold.
+![Unit test status](https://github.com/HimanshuSharma000/student-attendace-analyser-/actions/workflows/tests.yml/badge.svg)
+![Preview generation status](https://github.com/HimanshuSharma000/student-attendace-analyser-/actions/workflows/preview.yml/badge.svg)
+
+A small Python command-line project that reads attendance records from CSV, calculates each student's attendance percentage and flags students below a configurable threshold.
+
+## Visual preview
+
+![Screenshot of the student attendance report showing attendance percentages, a 75 percent threshold and a student below the threshold.](docs/screenshots/student-attendance-report.png)
+
+> **Data integrity:** The committed CSV is demonstration data only. It is not connected to a university attendance system and does not represent official student records.
 
 ## Features
 
@@ -10,16 +19,16 @@ A small Python command-line project that reads student attendance records from a
 - Calculates attendance percentages.
 - Accepts a threshold from 0 to 100 (defaults to 75%).
 - Prints a sorted report and identifies students below the threshold.
-- Uses only the Python standard library.
+- Includes automated unit tests.
+- Generates a visual preview from the same sample CSV.
 
 ## Requirements
 
 - Python 3.9 or later
-- No third-party packages
+- No third-party packages required for the core analyser.
+- Matplotlib is only needed to regenerate the optional portfolio preview image.
 
 ## Run
-
-From the repository folder:
 
 ```bash
 python3 attendance_analyzer.py
@@ -40,11 +49,20 @@ Diya,present
 
 Accepted status values are `present` and `absent` (case-insensitive). Each row represents one recorded class for one student.
 
-## Example interpretation
+## Tests
 
-If a student is marked present for 3 of 4 recorded classes, their attendance is `(3 / 4) * 100 = 75.0%`.
+```bash
+python3 -m unittest -v
+```
 
-The result is based only on the rows in the supplied CSV; it is not connected to a college attendance system.
+## Regenerate the visual preview
+
+```bash
+python3 -m pip install matplotlib
+python3 create_preview.py
+```
+
+The generated image is saved to `docs/screenshots/student-attendance-report.png`.
 
 ## Project structure
 
@@ -53,22 +71,19 @@ student-attendace-analyser-/
 ├── attendance_analyzer.py
 ├── attendance.csv
 ├── test_attendance_analyzer.py
-├── README.md
-└── 300_word_writeup.txt
+├── create_preview.py
+├── docs/
+│   └── screenshots/
+│       └── student-attendance-report.png
+└── README.md
 ```
 
-## Test
+## What this demonstrates
 
-```bash
-python3 -m unittest -v
-```
+CSV ingestion, dictionaries, aggregation, percentage calculations, validation, exception handling, modular functions and unit testing.
 
-## Limitations and next steps
+## Limitations
 
-- The sample CSV is demonstration data, not an official attendance record.
-- The current version is a CLI tool and does not have a GUI or database.
-- Possible extensions: export a summary CSV, support class-wise reports, add a database, and build a dashboard.
-
-## What I learned
-
-CSV file handling, dictionaries, loops, functions, validation, exception handling, percentage calculations, and unit testing.
+- The sample CSV is not official attendance data.
+- The current application is a CLI tool; it has no GUI, database, login or university-system integration.
+- Possible extensions include summary CSV exports, class-wise reports, a database and a dashboard.
